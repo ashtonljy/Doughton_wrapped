@@ -443,7 +443,7 @@ function slides(c){
     <p class="lead">Out of ${N} customers, you rank</p>
     <div class="rankrow"><h2 class="mega stamp">#${c.rank}</h2>${c.rank<=9?`<span class="sticker">Top ${Math.ceil(c.rank/N*100)}%</span>`:''}</div>
     ${c.ties?`<p class="lead2">Joint, with ${c.ties} other ${c.ties>1?'customers':'customer'}</p>`:''}
-    <div class="mid"><div class="tray" role="img" aria-label="A baking tray with one roll for each of the ${N} customers in rank order. Yours is number ${c.rank}.">${ranked.map((x,i)=>`<i class="${x===c?'me':x.rank===c.rank?'tie':''}" style="--i:${i}">${x===c?'You':x.rank}</i>`).join('')}</div></div>
+    <div class="mid"><div class="tray" role="img" aria-label="A baking tray with one roll for each of the ${N} customers in rank order. Yours is number ${c.rank}.">${ranked.map((x,i)=>`<i class="${x===c?'me':x.rank===c.rank?'tie':''}" style="--i:${i}">${x===c?'You':i+1}</i>`).join('')}</div></div>
     <p>${rankLine}</p>
     <p class="sm">Ranked by total order value. The amounts stay between us.</p>`},
   {t:'check',h:`
