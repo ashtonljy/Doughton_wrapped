@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doughton Wrapped 2026</title>
+<meta name="claude:search" content="A personal year-in-review for customers of a home sourdough bakery. A customer types their name and taps through story slides showing their first loaf, how often they ordered, their rank and a bread personality, ending on a summary card they can save as a picture. Warm gingham and parchment look with photos of the loaves, like a yearly wrapped recap.">
+
+<meta name="description" content="Your year of sourdough from Doughton by Ashton: your first loaf, how often you ordered and where you rank.">
+<meta name="theme-color" content="#1f4652">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your 2026 Doughton Wrapped">
+<meta property="og:description" content="Type your name to see your year of sourdough from Doughton by Ashton.">
+<!-- Once the site is online, make this a full address, e.g. https://your-site.netlify.app/img/share-preview.jpg -->
+<meta property="og:image" content="img/share-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gluten:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --parch:#f3e7d0;--flour:#fffbf3;--crust:#a65a24;--gold:#e9ae52;--cocoa:#2e1d14;--oven:#1f4652;
+  --check:rgba(166,90,36,.2);--ease:cubic-bezier(.2,.8,.2,1);--bounce:cubic-bezier(.3,1.45,.5,1);
+  --disp:Gluten,"Trebuchet MS","Segoe UI",sans-serif;--body:"Instrument Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:400 16px/1.45 var(--body);color:var(--cocoa);overflow:hidden;-webkit-font-smoothing:antialiased;
+  background-color:var(--parch);
+  background-image:radial-gradient(ellipse at center,transparent 35%,rgba(46,29,20,.3)),
+    linear-gradient(90deg,var(--check) 50%,transparent 0),linear-gradient(var(--check) 50%,transparent 0);
+  background-size:100% 100%,56px 56px,56px 56px}
+button,input{font:inherit;color:inherit}
+h1,h2,p,figure,dl,dd{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+
+.wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:22px;padding:16px}
+#story{z-index:2}
+.frame{position:relative;height:min(calc(100vh - 32px),880px);height:min(calc(100dvh - 32px),880px);aspect-ratio:9/16;max-width:100%;
+  border-radius:22px;overflow:hidden;container-type:size;isolation:isolate;background:var(--parch);
+  box-shadow:0 34px 70px -24px rgba(46,29,20,.6),0 0 0 1px rgba(46,29,20,.1)}
+
+/* brand */
+.brand{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--disp)}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--flour)}
+
+/* buttons and fields */
+.btn{min-height:50px;border:0;border-radius:999px;background:var(--crust);color:var(--flour);font:700 17px/1.1 var(--body);padding:0 26px;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:none;
+  transition:transform .18s var(--bounce),background-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:var(--cocoa)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.link{background:none;color:inherit;min-height:40px;padding:0 12px;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+:is(button,input,a):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* photo prints: a flour-white print with a strip of parchment tape */
+.print{position:relative;background:var(--flour);padding:5% 5% 0;border-radius:3px;transform:rotate(var(--r,0deg));
+  box-shadow:0 20px 34px -16px rgba(46,29,20,.65),0 1px 2px rgba(46,29,20,.25);display:flex;flex-direction:column}
+.print::before{content:"";position:absolute;left:50%;top:-9px;width:40%;height:20px;transform:translateX(-50%) rotate(-4deg);
+  background:rgba(243,231,208,.86);box-shadow:0 1px 3px rgba(46,29,20,.2);z-index:1}
+.ph{overflow:hidden;aspect-ratio:3/4;background:#d9c3a0;flex:1 1 auto;min-height:0}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.print figcaption{font:600 max(13px,3.7cqw)/1 var(--disp);color:var(--cocoa);text-align:center;padding:.6em 0 .55em}
+.print:not(:has(figcaption)){padding-bottom:12%}
+
+/* start page */
+.st{display:flex;flex-direction:column}
+.fan{--s:14px;flex:1;min-height:0;position:relative;padding:22px 22px 0;background-color:#ead7b6;
+  background-image:linear-gradient(90deg,var(--check) 50%,transparent 0),linear-gradient(var(--check) 50%,transparent 0);background-size:34px 34px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--s)) no-repeat,radial-gradient(circle var(--s) at 50% 0,#000 98%,#0000 101%) bottom/calc(2*var(--s)) var(--s) repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--s)) no-repeat,radial-gradient(circle var(--s) at 50% 0,#000 98%,#0000 101%) bottom/calc(2*var(--s)) var(--s) repeat-x}
+.fan .brand{position:relative;z-index:2;font-size:20px}
+.fan .brand img{width:46px;height:46px;box-shadow:0 0 0 3px var(--flour),0 6px 14px -6px rgba(46,29,20,.6)}
+.prints{position:absolute;inset:70px 0 calc(var(--s) + 14px)}
+.prints .print{position:absolute;left:50%;top:50%;width:min(42%,26cqh);transform:translate(calc(-50% + var(--dx)),-50%) rotate(var(--r))}
+.prints .print:nth-child(2){z-index:1}
+.prints .print:not(:nth-child(2)) figcaption{visibility:hidden}
+.st.in .prints .print{animation:deal .9s var(--bounce) both;animation-delay:calc(120ms + var(--i)*130ms)}
+@keyframes deal{from{opacity:0;transform:translate(-50%,20%) rotate(0deg)}}
+.st-body{padding:16px 24px 22px;display:flex;flex-direction:column;gap:8px}
+.st h1{font:800 max(30px,9.4cqw)/1 var(--disp);letter-spacing:-.01em}
+.st .mu{font-size:max(15px,4cqw);color:#5b4434;max-width:34ch}
+form{display:grid;gap:8px;margin-top:8px}
+label{font-weight:700;font-size:15px}
+input{width:100%;height:52px;border-radius:14px;border:2px solid rgba(46,29,20,.28);background:var(--flour);padding:0 16px;font-size:17px;color:var(--cocoa)}
+input:hover{border-color:rgba(46,29,20,.5)}
+input:focus{outline:none;border-color:var(--crust);box-shadow:0 0 0 4px rgba(166,90,36,.22)}
+#err{min-height:1.4em;font-size:15px;font-weight:500;color:#9b2c1c}
+#err button{background:none;border:0;padding:0;color:var(--cocoa);font-weight:700;text-decoration:underline;cursor:pointer}
+
+/* story chrome */
+.top{position:absolute;inset:0 0 auto;z-index:5;padding:12px 12px 0;color:var(--tc,var(--cocoa));pointer-events:none;transition:color .4s,opacity .25s}
+.held .top{opacity:0}
+.segs{display:flex;gap:4px}
+.segs span{flex:1;height:3px;border-radius:3px;background:color-mix(in srgb,currentColor 28%,transparent);overflow:hidden}
+.segs i{display:block;height:100%;width:0;background:currentColor;border-radius:inherit}
+.tb{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-left:4px}
+.tb .brand{font-size:17px}
+.tb .brand img{width:30px;height:30px}
+.tb>span{display:flex;pointer-events:auto}
+.ic{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:50%;cursor:pointer;color:inherit}
+.ic svg{width:22px;height:22px}
+.side{width:52px;height:52px;border-radius:50%;border:0;background:var(--flour);color:var(--cocoa);display:grid;place-items:center;cursor:pointer;flex:none;
+  box-shadow:0 10px 22px -10px rgba(46,29,20,.6);transition:transform .18s var(--bounce),opacity .4s}
+.side:hover{transform:scale(1.08)}
+.side:disabled{opacity:.35;cursor:default;transform:none}
+.side svg{width:22px;height:22px}
+#fr{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:pointer}
+#fr:focus{outline:none}
+
+/* opening and closing the story: a warm circle grows from the button, like the oven light coming on */
+#story.opening .frame{animation:ovenIn .85s cubic-bezier(.7,0,.2,1) both}
+#story.closing .frame{animation:ovenOut .55s cubic-bezier(.6,0,.4,1) both}
+#story.opening .side,#story.closing .side{opacity:0}
+@keyframes ovenIn{from{clip-path:circle(0 at var(--ox,50%) var(--oy,85%))}to{clip-path:circle(150% at var(--ox,50%) var(--oy,85%))}}
+@keyframes ovenOut{from{clip-path:circle(150% at var(--ox,90%) var(--oy,6%))}to{clip-path:circle(0 at var(--ox,90%) var(--oy,6%))}}
+
+/* slides */
+.s{position:absolute;inset:0;padding:94px 24px 26px;display:flex;flex-direction:column;gap:12px;visibility:hidden;overflow:hidden;
+  background:var(--bg);color:var(--fg);font-size:max(16px,4.4cqw);line-height:1.35;transform-origin:50% 130%}
+.s.live{visibility:visible}
+.s.act{z-index:2}
+.t-oven{--bg:#1f4652;--fg:#f6ead4;--ac:#e9ae52}
+.t-parch{--bg:#f3e7d0;--fg:#2e1d14;--ac:#a65a24}
+.t-crust{--bg:#a65a24;--fg:#fffbf3;--ac:#2e1d14}
+.t-cocoa{--bg:#2e1d14;--fg:#fffbf3;--ac:#e9ae52}
+.t-check{--bg:#f3e7d0;--fg:#2e1d14;--ac:#a65a24;background-image:linear-gradient(90deg,var(--check) 50%,transparent 0),linear-gradient(var(--check) 50%,transparent 0);background-size:40px 40px}
+
+/* between slides: the next one is dealt in like a card across the counter */
+.s.in-next{animation:inNext .62s var(--ease) both;box-shadow:-30px 0 60px -12px rgba(46,29,20,.55)}
+.s.in-prev{animation:inPrev .62s var(--ease) both;box-shadow:30px 0 60px -12px rgba(46,29,20,.55)}
+.s.out-next{animation:outNext .62s var(--ease) both}
+.s.out-prev{animation:outPrev .62s var(--ease) both}
+@keyframes inNext{from{transform:translateX(108%) rotate(6deg)}}
+@keyframes inPrev{from{transform:translateX(-108%) rotate(-6deg)}}
+@keyframes outNext{to{transform:translateX(-22%) scale(.9) rotate(-2deg);filter:brightness(.55)}}
+@keyframes outPrev{to{transform:translateX(22%) scale(.9) rotate(2deg);filter:brightness(.55)}}
+
+.lead{font:600 max(18px,5.3cqw)/1.2 var(--body)}
+.lead2{font:600 max(16px,4.6cqw)/1.25 var(--body)}
+.hd{font:800 max(42px,12.5cqw)/.98 var(--disp);letter-spacing:-.01em}
+.mega{font:800 max(78px,23cqw)/.84 var(--disp);letter-spacing:-.02em;color:var(--ac)}
+.mega span{display:block}
+.mega small{display:block;font-size:.32em;line-height:1.1;color:var(--fg);margin-top:.12em}
+.sm{font-size:max(13px,3.5cqw);opacity:.8;line-height:1.35}
+.hint{font-weight:600;opacity:.75;margin-top:auto}
+.hint .mouse{display:none}
+@media (hover:hover) and (pointer:fine){.hint .mouse{display:inline}.hint .touch{display:none}}
+.mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+.stage .print{height:94%;aspect-ratio:.74;max-width:82%}
+.split{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.side-print{width:42%;margin-top:6px}
+
+/* stitched label, like the trim on Ashton's apron */
+.sticker{align-self:flex-start;display:inline-block;background:var(--ac);color:var(--bg);font:700 max(15px,4.3cqw)/1 var(--disp);
+  padding:.7em 1.1em .6em;border-radius:999px;transform:rotate(-4deg);outline:2px dashed color-mix(in srgb,var(--bg) 70%,transparent);outline-offset:-6px}
+
+/* slide 1: steam */
+.steam{position:absolute;top:-2%;left:50%;width:34%;transform:translateX(-50%);z-index:2;overflow:visible}
+.steam path{fill:none;stroke:var(--fg);stroke-width:4;stroke-linecap:round;opacity:0;transform-box:fill-box}
+
+/* slide 2: everyone in the order they joined */
+.who{display:grid;grid-template-columns:repeat(9,1fr);gap:6px 4px;justify-items:center;align-items:center}
+.who svg{width:78%;height:auto;opacity:.6;overflow:visible}
+.who circle{fill:currentColor}
+.who path{fill:none;stroke:var(--bg);stroke-width:1.7;stroke-linecap:round}
+.who .later{opacity:.45}
+.who .later circle{fill:none;stroke:currentColor;stroke-width:1.6}
+.who .later path{stroke:currentColor;opacity:.6}
+.who .me{width:122%;opacity:1;color:var(--ac)}
+
+/* slide 3: one loaf per baking week, yours have risen */
+.wk{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;width:100%;align-items:end}
+.wk i{height:max(30px,9cqw);border-radius:48% 48% 4px 4px/62% 62% 4px 4px;background:color-mix(in srgb,var(--fg) 18%,transparent);
+  display:grid;place-items:center;font:800 12px/1 var(--disp);color:var(--bg);font-style:normal;transform-origin:50% 100%}
+.wk i.up{background:var(--fg);height:max(38px,11.5cqw)}
+.wk b{grid-row:2;font:600 11px/1 var(--body);border-left:2px solid color-mix(in srgb,var(--fg) 45%,transparent);padding:4px 0 0 3px;white-space:nowrap;overflow:hidden}
+
+/* slide 4: a baking tray, one roll per customer in rank order */
+.rankrow{display:flex;align-items:center;gap:16px}
+.tray{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px;border-radius:16px;background:linear-gradient(#5d4130,#47301f);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 3px #6f5241}
+.tray i{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d0a983,#8b6446 72%);display:grid;place-items:center;
+  font:700 max(11px,3.1cqw)/1 var(--disp);color:rgba(46,29,20,.72);font-style:normal}
+.tray i.tie{box-shadow:0 0 0 2px rgba(233,174,82,.85)}
+.tray i.me{background:radial-gradient(circle at 35% 30%,#ffe0a1,#e9ae52 55%,#b8742a);color:var(--cocoa);box-shadow:0 0 0 3px var(--flour),0 0 24px rgba(233,174,82,.75);z-index:1}
+
+/* slide 5: bread personality */
+.ptype{background:var(--flour);border-radius:18px;padding:18px 20px 20px;box-shadow:0 18px 34px -18px rgba(46,29,20,.6);display:grid;gap:8px;transform:perspective(900px) rotateX(0deg);transform-origin:50% 100%}
+.ptype .hd{color:var(--crust);font-size:max(36px,10.5cqw)}
+
+/* slide 6: note from Ashton */
+.note{position:relative;background:var(--parch);color:var(--cocoa);border-radius:6px;padding:50px 22px 20px;margin-top:30px;transform:perspective(900px) rotateX(0deg) rotate(-1.5deg);transform-origin:50% 0;
+  background-image:repeating-linear-gradient(transparent 0 calc(1.45em - 1px),rgba(31,70,82,.16) calc(1.45em - 1px) 1.45em);background-position:0 48px;font-size:max(18px,5.3cqw);
+  box-shadow:0 24px 40px -20px rgba(0,0,0,.6)}
+.note-logo{position:absolute;left:50%;top:-38px;width:78px;height:78px;border-radius:50%;object-fit:cover;transform:translateX(-50%) rotate(6deg);box-shadow:0 0 0 4px var(--flour),0 8px 16px -6px rgba(0,0,0,.5)}
+.note-t{font:500 max(18px,5.3cqw)/1.45 var(--disp)}
+.sig{font:700 max(24px,7cqw)/1 var(--disp);color:var(--crust);margin-top:12px}
+
+/* slide 7: summary card */
+.sum{gap:10px;padding-bottom:18px}
+.card{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--parch);color:var(--cocoa);border-radius:18px;overflow:hidden}
+.card-top{--s:10px;flex:1;min-height:96px;display:flex;align-items:center;justify-content:center;padding:14px 0 calc(var(--s) + 10px);background-color:#ead7b6;
+  background-image:linear-gradient(90deg,var(--check) 50%,transparent 0),linear-gradient(var(--check) 50%,transparent 0);background-size:26px 26px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--s)) no-repeat,radial-gradient(circle var(--s) at 50% 0,#000 98%,#0000 101%) bottom/calc(2*var(--s)) var(--s) repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--s)) no-repeat,radial-gradient(circle var(--s) at 50% 0,#000 98%,#0000 101%) bottom/calc(2*var(--s)) var(--s) repeat-x}
+.card-top .print{height:100%;aspect-ratio:.74;padding:4% 4% 0}
+.card-top .print figcaption{display:none}
+.card-top .print:has(figcaption){padding-bottom:10%}
+.card-h{font:800 max(26px,8cqw)/1 var(--disp);padding:8px 18px 0}
+.card dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:14px 18px}
+.card dt{font-weight:600;font-size:max(13px,3.4cqw);opacity:.72}
+.card dd{font:800 max(19px,5.6cqw)/1.05 var(--disp);color:var(--crust)}
+.ft{display:flex;align-items:center;gap:8px;padding:0 18px 14px;font:700 15px/1 var(--disp)}
+.ft img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.sum .btn{width:100%}
+
+/* save-card sheet */
+.sheet{position:absolute;inset:0;z-index:8;background:rgba(46,29,20,.72);display:flex;align-items:flex-end;cursor:default}
+.sheet-in{width:100%;max-height:100%;background:var(--parch);color:var(--cocoa);border-radius:22px 22px 0 0;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;animation:sheetUp .45s var(--ease) both}
+.sheet h2{font:800 26px/1 var(--disp)}
+.sheet img{display:block;max-height:52cqh;width:auto;margin:0 auto;border-radius:10px;box-shadow:0 14px 30px -14px rgba(46,29,20,.6);user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+.sheet .row{display:flex;gap:10px}
+.sheet .row .btn{flex:1}
+.sheet p{font-size:15px}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+
+/* motion inside a slide: one moment each */
+.live .rise{animation:rise .7s var(--ease) both;animation-delay:calc(var(--d,0ms) + 250ms)}
+.live :is(.stage .print,.side-print){animation:drop 1s var(--bounce) both;animation-delay:calc(var(--d,0ms) + 220ms)}
+.live .print img{animation:kb 10s ease-out both}
+.live .steam path{animation:steam 3.3s ease-in-out infinite;animation-delay:calc(900ms + var(--i)*1.05s)}
+.live .sticker{animation:stick .7s var(--bounce) both;animation-delay:650ms}
+.live .who svg{animation:pop .45s var(--bounce) both;animation-delay:calc(500ms + var(--i)*55ms)}
+.live .wk i.up{animation:proof .8s var(--bounce) both;animation-delay:calc(500ms + var(--i)*85ms)}
+.live .stamp{animation:stamp .65s cubic-bezier(.2,1.5,.4,1) both;animation-delay:300ms}
+.live .tray i{animation:pop .45s var(--bounce) both;animation-delay:calc(600ms + var(--i)*40ms)}
+.live .tray i.me{animation:popme .9s var(--bounce) both;animation-delay:1.45s}
+.live .ptype{animation:door .9s var(--bounce) both;animation-delay:500ms}
+.live .note{animation:unfold .9s var(--ease) both;animation-delay:250ms}
+.live .card{animation:rise .8s var(--ease) both;animation-delay:200ms}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-46px) rotate(calc(var(--r,0deg) - 10deg)) scale(1.06)}}
+@keyframes kb{from{transform:scale(1.18)}}
+@keyframes steam{0%{opacity:0;transform:translateY(16px) scaleY(.8)}40%{opacity:.6}100%{opacity:0;transform:translateY(-26px) scaleY(1.12)}}
+@keyframes stick{from{opacity:0;transform:scale(.2) rotate(-40deg)}}
+@keyframes pop{from{opacity:0;transform:scale(0)}}
+@keyframes popme{0%{opacity:0;transform:scale(0)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes proof{from{transform:scaleY(.35);opacity:.4}}
+@keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-14deg)}55%{opacity:1}100%{transform:none}}
+@keyframes door{from{opacity:0;transform:perspective(900px) rotateX(-95deg)}}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-80deg) rotate(-1.5deg)}}
+
+@media (max-width:560px){
+  .wrap{padding:0}
+  .frame{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .side{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="wrap" id="start">
+  <div class="frame st in" id="stf">
+    <div class="fan">
+      <div class="brand"><img src="img/logo.jpg" alt="">Doughton by Ashton</div>
+      <div class="prints" id="prints" aria-hidden="true"></div>
+    </div>
+    <div class="st-body">
+      <h1>Your year in sourdough is ready</h1>
+      <p class="mu">Type your name to see your first loaf, how often you ordered and where you rank.</p>
+      <form id="f" novalidate>
+        <label for="nm">Your name</label>
+        <input id="nm" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="The name you order under">
+        <p id="err" role="alert"></p>
+        <button class="btn" id="go" type="submit">Open my year</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<main class="wrap" id="story" hidden>
+  <button class="side" id="pv" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="frame" id="fr" tabindex="-1" aria-roledescription="story">
+    <div class="top">
+      <div class="segs" id="segs"></div>
+      <div class="tb">
+        <div class="brand"><img src="img/logo.jpg" alt="">Doughton</div>
+        <span>
+          <button class="ic" id="pp" aria-label="Pause"></button>
+          <button class="ic" id="x" aria-label="Close and enter a different name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </span>
+      </div>
+    </div>
+    <div id="sl"></div>
+    <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+      <div class="sheet-in">
+        <h2 id="sheetT">Your card is ready</h2>
+        <img id="cardImg" alt="">
+        <p id="sheetMsg">Press and hold the picture to save it, or use the buttons below.</p>
+        <div class="row"><button class="btn gold" type="button" id="shareBtn">Share</button><a class="btn line" id="dlBtn" download="doughton-2026.png" href="#">Download</a></div>
+        <button class="btn link" type="button" id="sheetX">Close</button>
+      </div>
+    </div>
+  </div>
+  <button class="side" id="nx" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</main>
+
+<script>
+{
+/*DATA:start*/
+// Generated by tools/build-data.mjs from data/doughton-data.json. Amounts spent are not published.
+// [name, times bought, rank by total order value, rank after one more regular loaf]
+const CUSTOMERS=[["Boon Hee",8,1,1],["Dorothy",8,2,1],["Pepin",4,3,3],["Kah Yee",2,4,4],["Waddy",1,5,5],["Shena",2,6,5],["Raymond",2,7,5],["Yu En",1,8,5],["Jo Zee",1,9,5],["Su Xia",1,10,5],["Annika",1,11,5],["Jason",1,11,5],["Charisse",1,11,5],["Bbgg",1,14,5],["Elijah",1,15,7],["Suziannah",1,16,7],["Emma-Bell",1,17,9],["Noah",1,17,9]];
+// Each baking week: [week starting, [who ordered, top to bottom]]
+const WEEKS=[["2026-08-17",["Raymond","Kah Yee","Shena"]],["2026-08-24",["Boon Hee","Boon Hee","Raymond"]],["2026-08-31",["Suziannah","Yu En"]],["2026-09-14",["Dorothy"]],["2026-09-21",["Emma-Bell"]],["2026-09-28",["Dorothy","Dorothy","Annika","Noah"]],["2026-10-05",["Dorothy","Pepin"]],["2026-10-12",["Dorothy","Pepin"]],["2026-10-19",["Boon Hee"]],["2026-10-26",["Pepin","Jason"]],["2026-11-02",["Pepin","Waddy","Bbgg","Boon Hee"]],["2026-11-09",["Su Xia","Shena","Dorothy","Elijah","Boon Hee"]],["2026-11-23",["Dorothy","Boon Hee","Charisse","Jo Zee"]],["2026-11-30",["Boon Hee","Kah Yee"]],["2026-12-07",["Boon Hee"]],["2026-12-14",["Dorothy"]]];
+/*DATA:end*/
+
+// ---- Things Ashton can change ----------------------------------------------------------
+const CONFIG={
+  // Link for the "Order your next loaf" button on the note slide (Ashton's Telegram).
+  // Any web link works here, e.g. a WhatsApp or Instagram link. Leave '' to hide the button.
+  orderLink:'https://t.me/ashtonljy',
+  orderLabel:'Order your next loaf',
+  // The note on the "A note from Ashton" slide. {name} becomes the customer's name, or their nickname below.
+  note:'Hey {name}, thanks for being such an important part of Doughton’s first year. Huge thanks for supporting and trying out my loaves, and being a part of these early stages. My starter is always going and I can’t wait to bake for you again!',
+  // Names to use in the note instead of the name they order under. Keys are lowercase with no spaces or dashes.
+  noteNames:{
+    charisse:'Day 1',
+  },
+  // Personal notes that replace the note above for one customer. Same keys as above.
+  notes:{
+    boonhee:'Hey Boon Hee, thanks for being such an important part of Doughton’s first year. Every loaf you ordered has contributed to my experience and I can’t wait to bake for you again!',
+    dorothy:'Hey Doro, thanks for being such an important part of Doughton’s first year. Thanks for welcoming so many customers to the business and helping taste test a lot of my experiments. Can’t wait to bake for you again!',
+    pepin:'Hey Pep, thanks for being such an important part of Doughton’s first year. Thanks for supporting the start of this business and being part of my MLM. Can’t wait to bake for you again!',
+  },
+};
+// [file, caption on the print, description for screen readers]
+const PHOTOS={
+  loaves:['img/loaves.jpg','Bake day','Five Doughton sourdough loaves cooling on parchment'],
+  cheese:['img/cheese.jpg','Fresh from the pot','A cheesy sourdough loaf in a cast-iron pot'],
+  cocoa:['img/cocoa.jpg','Double chocolate','A dark chocolate sourdough loaf studded with chocolate chips'],
+  classic:['img/classic.jpg','The classic','A golden classic sourdough loaf with a tall ear'],
+  golden:['img/golden.jpg','Golden crust','A round sourdough loaf with a deep golden crust'],
+  ham:['img/ham-cheese.jpg','Ham & cheese','A ham and cheese sourdough loaf'],
+  chocchip:['img/choc-chip.jpg','Chocolate chip','A sourdough loaf with melted chocolate chunks'],
+  wheat:['img/wheat.jpg','Hand-scored wheat','A sourdough loaf scored with a wheat-stalk pattern'],
+};
+// ----------------------------------------------------------------------------------------
+
+const N=CUSTOMERS.length, DUR=8000;
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dm=s=>{const d=day(s);return d.getDate()+' '+MO[d.getMonth()]};
+const key=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z]/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// bread personalities, from order history only
+const TYPES={
+  starter:{name:'The Starter',photo:'cocoa',text:c=>`Like the jar of starter on Ashton’s counter, you kept coming back. ${c.k} orders kept Doughton bubbling all year.`},
+  regular:{name:'The Regular',photo:'ham',text:c=>`${c.k} orders and counting. Regulars like you are how a home bakery grows.`},
+  first:{name:'The First Batch',photo:'classic',text:()=>`You were there for the very first bake on ${dm(WEEKS[0][0])}, and you came back for more.`},
+  early:{name:'The Early Riser',photo:'golden',text:()=>'You found Doughton in its first few weeks, while the oven was still warming up.'},
+  fresh:{name:'The Fresh Batch',photo:'cheese',text:c=>`You joined in ${MONTH[day(WEEKS[c.first][0]).getMonth()]}, one of the newest faces at Doughton’s table. Welcome in.`},
+  taster:{name:'The Taste Tester',photo:'chocchip',text:()=>'One loaf in, and a whole menu still to try. Your next favourite is waiting.'},
+};
+const typeOf=c=>c.k>=6?'starter':c.k>=3?'regular':c.first===0&&c.k>1?'first':c.first<=2?'early':day(WEEKS[c.first][0]).getMonth()>=10?'fresh':'taster';
+
+// one record per customer
+const order=[];WEEKS.forEach(([,ns])=>ns.forEach(n=>{if(!order.includes(n))order.push(n)}));
+const C=CUSTOMERS.map(([n,k,rank,up])=>{
+  const w=[];WEEKS.forEach(([,ns],i)=>ns.forEach(x=>{if(x===n)w.push(i)}));
+  const u=[...new Set(w)];let run=1,best=u.length?1:0;for(let i=1;i<u.length;i++){run=u[i]===u[i-1]+1?run+1:1;best=Math.max(best,run)}
+  const c={n,k,rank,up,w,u,streak:best,num:order.indexOf(n)+1,first:u.length?u[0]:0,
+    ties:CUSTOMERS.filter(r=>r[2]===rank).length-1,fewer:Math.round(CUSTOMERS.filter(r=>r[1]<k).length/N*100)};
+  c.type=typeOf(c);return c;
+});
+const byKey=new Map(C.map(c=>[key(c.n),c]));
+const ranked=[...C].sort((a,b)=>a.rank-b.rank);
+const busiest=WEEKS.reduce((b,w,i)=>w[1].length>WEEKS[b][1].length?i:b,0);
+const THEME={oven:'#f6ead4',parch:'#2e1d14',crust:'#fffbf3',cocoa:'#fffbf3',check:'#2e1d14'};
+
+const print=(k,r,cls='',d=0)=>{const[src,cap,alt]=PHOTOS[k];
+  return`<figure class="print ${cls}" style="--r:${r}deg;--d:${d}ms"><div class="ph"><img src="${src}" alt="${esc(alt)}" decoding="async"></div>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`};
+const boule=(i,cls)=>`<svg class="${cls}" style="--i:${i}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M6.5 10.5Q12 5.5 17.5 10.5M7.5 15Q12 10.5 16.5 15"/></svg>`;
+
+document.getElementById('prints').innerHTML=[['chocchip',-10,'-64%'],['classic',2,'0%'],['ham',11,'64%']]
+  .map(([k,r,dx],i)=>print(k,r).replace('style="',`style="--dx:${dx};--i:${i};`)).join('');
+
+// the story for one customer
+function slides(c){
+  const fd=WEEKS[c.first][0], fdate=day(fd), T=TYPES[c.type];
+  const poss=c.n+(c.n.endsWith('s')?'’':'’s');
+  const numLine=c.num<=3?'You were there for the very first bake.':c.num<=6?'One of Doughton’s first six customers.':c.num<=12?'Thanks for helping a home bakery grow.':'One of Doughton’s newest customers. Welcome in.';
+  const timesLine=c.k>1?`You ordered more often than ${c.fewer}% of Doughton customers.`+(c.streak>1?` Your longest run was ${c.streak} baking weeks in a row.`:''):'One order, one very good loaf. Your second is waiting.';
+  const bakeLine=c.u.includes(busiest)?`You were part of the biggest bake of the year: ${WEEKS[busiest][1].length} orders in the week of ${dm(WEEKS[busiest][0])}.`:'';
+  const rankLine=c.rank===1?'Number one on the Doughton bread board for 2026.':c.rank<=3?'A podium finish. You’re one of Doughton’s top three.':c.rank<=5?'Top five. That’s serious loyalty.':c.rank<=9?'Comfortably in the top half.':c.up<c.rank?`One more loaf would lift you to #${c.up}.`:'Every loaf moves you up the list.';
+  const months=[];WEEKS.forEach(([d],i)=>{const m=MO[day(d).getMonth()],l=months.at(-1);if(l&&l.m===m)l.n++;else months.push({m,i,n:1})});
+  const cnt=i=>c.w.filter(x=>x===i).length;
+  const note=(CONFIG.notes[key(c.n)]||CONFIG.note).replace(/\{name\}/g,CONFIG.noteNames[key(c.n)]||c.n);
+  let up=0;
+  return [
+  {t:'oven',h:`
+    <div class="stage"><svg class="steam" viewBox="0 0 120 70" aria-hidden="true">${[22,60,98].map((x,i)=>`<path style="--i:${i}" d="M${x} 66c-9-11 9-19 0-31s9-20 0-31"/>`).join('')}</svg>${print('loaves',-3)}</div>
+    <h2 class="hd rise" style="--d:300ms">Hey ${esc(c.n)},</h2>
+    <p class="lead rise" style="--d:450ms">your 2026 in sourdough is fresh out of the oven.</p>
+    <p class="hint"><span class="touch">Tap to start</span><span class="mouse">Click, or press the right arrow key</span></p>`},
+  {t:'parch',h:`
+    <p class="lead">Your first Doughton loaf</p>
+    <div class="split">
+      <h2 class="mega rise"><span>${fdate.getDate()}</span><span>${MO[fdate.getMonth()]}</span></h2>
+      ${print(T.photo==='cheese'?'golden':'cheese',4,'side-print',150)}
+    </div>
+    <p class="lead2">Week ${c.first+1} of baking, ${fdate.getFullYear()}</p>
+    <span class="sticker">Customer #${c.num} of ${N}</span>
+    <div class="mid">
+      <div class="who" role="img" aria-label="You were customer ${c.num} of ${N} to order">${order.map((n,i)=>boule(i,n===c.n?'me':i>c.num-1?'later':'')).join('')}</div>
+      <p class="sm">Every customer, in the order they joined. The big one is you.</p>
+    </div>
+    <p>${numLine}</p>`},
+  {t:'crust',h:`
+    <p class="lead">You bought from Doughton</p>
+    <div class="split">
+      <h2 class="mega rise"><span data-n="${c.k}">${c.k}</span><small>${c.k===1?'time':'times'}</small></h2>
+      ${print('wheat',-4,'side-print',150)}
+    </div>
+    <p>${c.k} ${c.k===1?'order':'orders'} across ${c.u.length} baking ${c.u.length===1?'week':'weeks'}</p>
+    <div class="mid">
+      <div class="wk" role="img" aria-label="Baking weeks you ordered in: ${c.u.map(i=>dm(WEEKS[i][0])).join(', ')}">${WEEKS.map((_,i)=>`<i class="${cnt(i)?'up':''}" style="--i:${cnt(i)?up++:0}">${cnt(i)>1?cnt(i):''}</i>`).join('')}${months.map(m=>`<b style="grid-column:${m.i+1}/span ${m.n}">${m.m}</b>`).join('')}</div>
+      <p class="sm">Each loaf is a baking week. ${c.u.length===1?'Yours has':'Yours have'} risen.</p>
+    </div>
+    <p>${timesLine}</p>
+    ${bakeLine?`<p class="sm">${bakeLine}</p>`:''}`},
+  {t:'cocoa',h:`
+    <p class="lead">Out of ${N} customers, you rank</p>
+    <div class="rankrow"><h2 class="mega stamp">#${c.rank}</h2>${c.rank<=9?`<span class="sticker">Top ${Math.ceil(c.rank/N*100)}%</span>`:''}</div>
+    ${c.ties?`<p class="lead2">Joint, with ${c.ties} other ${c.ties>1?'customers':'customer'}</p>`:''}
+    <div class="mid"><div class="tray" role="img" aria-label="A baking tray with one roll for each of the ${N} customers in rank order. Yours is number ${c.rank}.">${ranked.map((x,i)=>`<i class="${x===c?'me':x.rank===c.rank?'tie':''}" style="--i:${i}">${x===c?'You':x.rank}</i>`).join('')}</div></div>
+    <p>${rankLine}</p>
+    <p class="sm">Ranked by total order value. The amounts stay between us.</p>`},
+  {t:'check',h:`
+    <p class="lead">Your bread personality</p>
+    <div class="stage">${print(T.photo,3)}</div>
+    <div class="ptype"><h2 class="hd">${T.name}</h2><p>${T.text(c)}</p></div>`},
+  {t:'oven',dur:11000,h:`
+    <p class="lead">A note from Ashton</p>
+    <div class="mid"><div class="note">
+      <img class="note-logo" src="img/logo.jpg" alt="">
+      <p class="note-t">${esc(note)}</p>
+      <p class="sig">Ashton</p>
+    </div></div>
+    ${CONFIG.orderLink?`<a class="btn gold" href="${esc(CONFIG.orderLink)}" target="_blank" rel="noopener">${esc(CONFIG.orderLabel)}</a>`:''}`},
+  {t:'cocoa',cls:'sum',h:`
+    <div class="card">
+      <div class="card-top">${print(T.photo,-3)}</div>
+      <h2 class="card-h">${esc(poss)} 2026 in bread</h2>
+      <dl>
+        <div><dt>First loaf</dt><dd>${dm(fd)} ${fdate.getFullYear()}</dd></div>
+        <div><dt>Times bought</dt><dd>${c.k}</dd></div>
+        <div><dt>Rank</dt><dd>${c.ties?'Joint ':''}#${c.rank} of ${N}</dd></div>
+        <div><dt>Bread personality</dt><dd>${T.name}</dd></div>
+      </dl>
+      <p class="ft"><img src="img/logo.jpg" alt="">Doughton by Ashton</p>
+    </div>
+    <button class="btn gold" type="button" data-act="save">Save my card</button>
+    <button class="btn line" type="button" data-act="again">Back to the first page</button>
+    <button class="btn link" type="button" data-act="change">Try a different name</button>`}
+  ];
+}
+
+// player
+const $id=id=>document.getElementById(id);
+const start=$id('start'),stf=$id('stf'),story=$id('story'),fr=$id('fr'),sl=$id('sl'),segs=$id('segs'),pp=$id('pp'),pv=$id('pv'),nx=$id('nx'),
+  f=$id('f'),nm=$id('nm'),err=$id('err'),goBtn=$id('go'),sheet=$id('sheet'),cardImg=$id('cardImg'),sheetMsg=$id('sheetMsg'),shareBtn=$id('shareBtn'),dlBtn=$id('dlBtn');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let S=[],who=null,cur=0,el=0,userPaused=false,holding=false,down=null,holdT=0,outT=0,busy=false,cardURL='',cardFile=null;
+const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
+function setPause(p){userPaused=p;pp.innerHTML=p?PLAY:PAUSE;pp.setAttribute('aria-label',p?'Play':'Pause')}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce.matches?0:ms));
+
+async function open(c,from){
+  if(busy)return;busy=true;
+  who=c;S=slides(c);cur=0;
+  sl.innerHTML=S.map((s,i)=>`<section class="s t-${s.t} ${s.cls||''}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${S.length}">${s.h}</section>`).join('');
+  segs.innerHTML=S.map(()=>'<span><i></i></span>').join('');
+  closeSheet();setPause(false);
+  // grow the story out of the button that opened it
+  const r=stf.getBoundingClientRect(),b=from?from.getBoundingClientRect():null;
+  fr.style.setProperty('--ox',b?(b.left+b.width/2-r.left)+'px':'50%');
+  fr.style.setProperty('--oy',b?(b.top+b.height/2-r.top)+'px':'60%');
+  story.hidden=false;story.classList.add('opening');
+  go(0,0);fr.focus({preventScroll:true});
+  await wait(850);
+  story.classList.remove('opening');start.hidden=true;busy=false;
+}
+async function showStart(){
+  if(busy||story.hidden)return;busy=true;
+  closeSheet();
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  const r=fr.getBoundingClientRect(),b=$id('x').getBoundingClientRect();
+  fr.style.setProperty('--ox',(b.left+b.width/2-r.left)+'px');fr.style.setProperty('--oy',(b.top+b.height/2-r.top)+'px');
+  start.hidden=false;stf.classList.remove('in');void stf.offsetWidth;stf.classList.add('in');
+  story.classList.add('closing');
+  await wait(550);
+  story.classList.remove('closing');story.hidden=true;busy=false;
+  nm.select();nm.focus({preventScroll:true});
+}
+function go(i,dir){
+  if(!S.length)return;
+  i=Math.max(0,Math.min(S.length-1,i));
+  const secs=[...sl.children],from=cur,moving=i!==from;
+  if(dir===undefined)dir=i>from?1:-1;
+  const anim=moving&&dir!==0&&!reduce.matches;
+  clearTimeout(outT);
+  secs.forEach((s,j)=>{
+    s.classList.remove('act','in-next','in-prev','out-next','out-prev');
+    if(j!==i&&!(anim&&j===from))s.classList.remove('live');
+    s.setAttribute('aria-hidden',String(j!==i));s.inert=j!==i;
+  });
+  if(anim){const o=secs[from];o.classList.add(dir>0?'out-next':'out-prev');outT=setTimeout(()=>o.classList.remove('live','out-next','out-prev'),640)}
+  const t=secs[i];t.classList.remove('live');void t.offsetWidth;
+  t.classList.add('live','act');if(anim)t.classList.add(dir>0?'in-next':'in-prev');
+  cur=i;el=0;
+  fr.style.setProperty('--tc',THEME[S[i].t]);
+  [...segs.children].forEach((s,j)=>s.firstChild.style.width=j<i||(i===S.length-1&&j===i)?'100%':'0%');
+  pv.disabled=i===0;nx.disabled=i===S.length-1;
+  t.querySelectorAll('[data-n]').forEach(countUp);
+}
+function countUp(e){
+  const n=+e.dataset.n;if(reduce.matches||n<2){e.textContent=n;return}
+  e.textContent='0';const t0=performance.now()+350;
+  (function f(now){const k=Math.max(0,Math.min(1,(now-t0)/1100));e.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)})(performance.now());
+}
+let last=performance.now();
+function tick(t){
+  const dt=Math.min(100,t-last);last=t;
+  if(!story.hidden&&S.length&&cur<S.length-1){
+    const d=S[cur].dur||DUR;
+    if(!(userPaused||holding||busy||!sheet.hidden||document.hidden))el+=dt;
+    if(el>=d)go(cur+1);else segs.children[cur].firstChild.style.width=(el/d*100)+'%';
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// save-and-share card (drawn on a canvas, 1080 x 1920, story-sized)
+function closeSheet(){sheet.hidden=true}
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+function fit(x,text,weight,size,family,max){do{x.font=`${weight} ${size}px ${family}`;size-=2}while(x.measureText(text).width>max&&size>20)}
+async function makeCard(c){
+  const W=1080,H=1920,T=TYPES[c.type],[src,cap]=PHOTOS[T.photo],fd=WEEKS[c.first][0];
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  try{await Promise.all(['800 100px Gluten','600 40px Gluten','600 32px "Instrument Sans"'].map(s=>document.fonts.load(s)))}catch(e){}
+  const [logo,photo]=await Promise.all([loadImg('img/logo.jpg'),loadImg(src)]);
+  const G='Gluten, "Trebuchet MS", sans-serif',B='"Instrument Sans", "Segoe UI", Arial, sans-serif';
+  x.fillStyle='#f3e7d0';x.fillRect(0,0,W,H);
+  // gingham band with a scalloped edge
+  const BH=1000,r=26;x.save();x.beginPath();x.moveTo(0,0);x.lineTo(W,0);x.lineTo(W,BH);
+  for(let cx=W-r;cx>-r;cx-=2*r)x.arc(cx,BH,r,0,Math.PI,false);
+  x.closePath();x.clip();x.fillStyle='#ead7b6';x.fillRect(0,0,W,BH+r);x.fillStyle='rgba(166,90,36,.2)';
+  for(let g=0;g<W;g+=144)x.fillRect(g,0,72,BH+r);for(let g=0;g<BH+r;g+=144)x.fillRect(0,g,W,72);x.restore();
+  // logo and name
+  x.save();x.beginPath();x.arc(540,160,86,0,7);x.fillStyle='#fffbf3';x.fill();x.beginPath();x.arc(540,160,78,0,7);x.clip();x.drawImage(logo,462,82,156,156);x.restore();
+  x.fillStyle='#2e1d14';x.textAlign='center';x.font=`700 48px ${G}`;x.fillText('Doughton by Ashton',540,310);
+  // the photo print
+  x.save();x.translate(540,690);x.rotate(-3*Math.PI/180);
+  x.shadowColor='rgba(46,29,20,.35)';x.shadowBlur=44;x.shadowOffsetY=20;x.fillStyle='#fffbf3';x.fillRect(-280,-330,560,680);x.shadowColor='transparent';
+  const pw=500,ph=560,sr=pw/ph,ir=photo.width/photo.height;let sw=photo.width,sh=photo.height,sx=0,sy=0;
+  if(ir>sr){sw=sh*sr;sx=(photo.width-sw)/2}else{sh=sw/sr;sy=(photo.height-sh)/2}
+  x.drawImage(photo,sx,sy,sw,sh,-250,-300,pw,ph);
+  x.fillStyle='#2e1d14';x.font=`600 40px ${G}`;x.fillText(cap||'',0,316);
+  x.rotate(5*Math.PI/180);x.fillStyle='rgba(243,231,208,.88)';x.fillRect(-100,-352,200,46);x.restore();
+  // title
+  x.fillStyle='#2e1d14';const poss=c.n+(c.n.endsWith('s')?'’':'’s');
+  fit(x,poss,800,118,G,940);x.fillText(poss,540,1190);x.font=`800 84px ${G}`;x.fillText('2026 in bread',540,1290);
+  // stats
+  x.fillStyle='#fffbf3';x.beginPath();x.roundRect(70,1360,940,400,36);x.fill();
+  const stats=[['First loaf',`${dm(fd)} ${fd.slice(0,4)}`],['Times bought',String(c.k)],['Rank',`${c.ties?'Joint ':''}#${c.rank} of ${N}`],['Bread personality',T.name]];
+  x.textAlign='left';stats.forEach(([l,v],i)=>{const sx=130+(i%2)*450,sy=1450+Math.floor(i/2)*180;
+    x.fillStyle='rgba(46,29,20,.7)';x.font=`600 32px ${B}`;x.fillText(l,sx,sy);
+    x.fillStyle='#a65a24';fit(x,v,800,64,G,400);x.fillText(v,sx,sy+76)});
+  x.textAlign='center';x.fillStyle='rgba(46,29,20,.75)';x.font=`600 34px ${B}`;
+  x.fillText(/^https?:$/.test(location.protocol)?`See your year at ${location.host}`:'Doughton by Ashton, 2026',540,1850);
+  return new Promise((res,rej)=>{try{cv.toBlob(b=>b?res(b):rej(new Error('no image')),'image/png')}catch(e){rej(e)}});
+}
+async function saveCard(btn){
+  if(!who)return;btn.disabled=true;const label=btn.textContent;btn.textContent='Baking your card…';
+  try{
+    const blob=await makeCard(who);
+    if(cardURL)URL.revokeObjectURL(cardURL);cardURL=URL.createObjectURL(blob);
+    cardFile=new File([blob],`doughton-2026-${key(who.n)}.png`,{type:'image/png'});
+    cardImg.src=cardURL;cardImg.alt=`${who.n}’s 2026 Doughton summary card`;cardImg.hidden=false;
+    dlBtn.href=cardURL;dlBtn.download=cardFile.name;dlBtn.hidden=false;
+    shareBtn.hidden=!(navigator.canShare&&navigator.canShare({files:[cardFile]}));
+    sheetMsg.textContent='Press and hold the picture to save it, or use the buttons below.';
+  }catch(e){
+    cardImg.hidden=true;dlBtn.hidden=true;shareBtn.hidden=true;
+    sheetMsg.textContent='The card can be saved once the site is online. Try again from the shared link.';
+  }
+  btn.disabled=false;btn.textContent=label;sheet.hidden=false;$id('sheetX').focus();
+}
+shareBtn.addEventListener('click',async()=>{try{await navigator.share({files:[cardFile],title:'My 2026 in bread',text:'My year with Doughton by Ashton'})}catch(e){}});
+$id('sheetX').addEventListener('click',()=>{closeSheet();fr.focus({preventScroll:true})});
+
+// controls
+pv.addEventListener('click',()=>go(cur-1));
+nx.addEventListener('click',()=>go(cur+1));
+pp.addEventListener('click',()=>setPause(!userPaused));
+$id('x').addEventListener('click',showStart);
+sl.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='again')go(0,-1);else if(b.dataset.act==='save')saveCard(b);else showStart()});
+fr.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,a,input,.sheet')||e.button>0)return;
+  down={x:e.clientX};holdT=setTimeout(()=>{holding=true;fr.classList.add('held')},220);
+});
+fr.addEventListener('pointerup',e=>{
+  if(!down)return;clearTimeout(holdT);
+  if(holding){holding=false;fr.classList.remove('held')}
+  else{const r=fr.getBoundingClientRect();go(e.clientX-r.left<r.width*.3?cur-1:cur+1)}
+  down=null;
+});
+['pointercancel','pointerleave'].forEach(t=>fr.addEventListener(t,()=>{clearTimeout(holdT);holding=false;fr.classList.remove('held');down=null}));
+fr.addEventListener('contextmenu',e=>{if(!e.target.closest('.sheet'))e.preventDefault()});
+document.addEventListener('keydown',e=>{
+  if(story.hidden)return;
+  const k=e.key;
+  if(!sheet.hidden){if(k==='Escape')closeSheet();return}
+  if(k==='ArrowRight'){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'){e.preventDefault();go(cur-1)}
+  else if(k==='Escape')showStart();
+  else if(k===' '&&!e.target.closest('button,a')){e.preventDefault();setPause(!userPaused)}
+});
+
+// name lookup
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=nm.value.trim(),k=key(v);err.textContent='';
+  if(!k){err.textContent='Type your name to start.';return}
+  const c=byKey.get(k);if(c){open(c,goBtn);return}
+  const near=C.map(c=>({c,d:lev(k,key(c.n))})).filter(x=>x.d<=(k.length>4?2:1)).sort((a,b)=>a.d-b.d);
+  if(near.length&&(near.length===1||near[0].d<near[1].d)){
+    err.innerHTML=`We couldn’t find “${esc(v)}”. <button type="button">Did you mean ${esc(near[0].c.n)}?</button>`;
+    const b=err.querySelector('button');b.onclick=()=>{nm.value=near[0].c.n;open(near[0].c,b)};
+  }else err.textContent=`We couldn’t find “${v}”. Try the name you use when you order from Ashton.`;
+});
+
+// personal links: site-address/#dorothy opens Dorothy's story straight away
+function fromHash(){
+  const c=byKey.get(key(decodeURIComponent(location.hash.slice(1))));
+  if(c&&story.hidden){nm.value=c.n;open(c)}
+}
+addEventListener('hashchange',fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
