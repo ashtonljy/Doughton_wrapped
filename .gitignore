@@ -1,0 +1,4 @@
+# Private: holds customers' amounts spent
+data/
+# Personal links list
+customer-links.md

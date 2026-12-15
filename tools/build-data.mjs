@@ -1,5 +1,5 @@
 // Reads data/doughton-data.json (private: it includes amounts spent) and writes the
-// published data block into site/index.html. Only names, order counts and ranks are published.
+// published data block into docs/index.html. Only names, order counts and ranks are published.
 // Run from anywhere:  node tools/build-data.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -31,9 +31,9 @@ const CUSTOMERS=${JSON.stringify(customers)};
 const WEEKS=${JSON.stringify(weeks)};
 /*DATA:end*/`;
 
-const file = join(root, 'site', 'index.html');
+const file = join(root, 'docs', 'index.html');
 const html = readFileSync(file, 'utf8');
 const re = /\/\*DATA:start\*\/[\s\S]*?\/\*DATA:end\*\//;
-if (!re.test(html)) throw new Error('DATA markers not found in site/index.html');
+if (!re.test(html)) throw new Error('DATA markers not found in docs/index.html');
 writeFileSync(file, html.replace(re, () => block));
-console.log(`Wrote ${customers.length} customers and ${weeks.length} baking weeks into site/index.html.`);
+console.log(`Wrote ${customers.length} customers and ${weeks.length} baking weeks into docs/index.html.`);

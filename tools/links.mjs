@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const base = (process.argv[2] || '').replace(/\/+$/, '');
-if (!/^https?:\/\//.test(base)) { console.error('Give the site address, e.g. node tools/links.mjs https://doughton.netlify.app'); process.exit(1); }
+if (!/^https?:\/\//.test(base)) { console.error('Give the site address, e.g. node tools/links.mjs https://ashtonljy.github.io/Doughton_wrapped'); process.exit(1); }
 
 const { leaderboard } = JSON.parse(readFileSync(join(root, 'data', 'doughton-data.json'), 'utf8'));
 const key = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z]/g, '');

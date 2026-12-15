@@ -2,40 +2,38 @@
 
 A year-in-review story for Doughton by Ashton customers. A customer types their name (or opens their personal link) and taps through seven story slides, ending on a summary card they can save and post.
 
+Live site: https://ashtonljy.github.io/Doughton_wrapped/
+
 ## What's in this folder
 
-| Path | What it is | Goes online? |
+| Path | What it is | In the GitHub repo? |
 |---|---|---|
-| `site/` | The website: `index.html` plus `img/` | **Yes, upload this folder only** |
-| `data/doughton-data.json` | Full data from the spreadsheet, including amounts spent | No, keep private |
-| `source-photos/` | Original photos | No |
-| `tools/build-data.mjs` | Copies names, order counts and ranks (no amounts) from the data file into `site/index.html` | No |
-| `tools/make-images.ps1` | Resizes `source-photos/` into `site/img/` | No |
-| `tools/links.mjs` | Makes `customer-links.md`: a personal link and WhatsApp message per customer | No |
-| `tools/serve.mjs` | Local preview at http://localhost:5173 | No |
+| `docs/` | The website: `index.html` plus `img/`. GitHub Pages serves this folder. | Yes |
+| `data/doughton-data.json` | Full data from the spreadsheet, including amounts spent | **No, kept out by `.gitignore`** |
+| `customer-links.md` | Personal link and message for each customer | No, kept out by `.gitignore` |
+| `source-photos/` | Original photos | Yes |
+| `tools/build-data.mjs` | Copies names, order counts and ranks (no amounts) from the data file into `docs/index.html` | Yes |
+| `tools/make-images.ps1` | Resizes `source-photos/` into `docs/img/` | Yes |
+| `tools/links.mjs` | Makes `customer-links.md` | Yes |
+| `tools/serve.mjs` | Local preview at http://localhost:5173 | Yes |
 
-## Putting it online (Netlify Drop, free, about 5 minutes)
+## Putting it online (GitHub Pages)
 
-1. Go to https://app.netlify.com/drop and sign up with a free account. Without an account, a dropped site is deleted after about an hour.
-2. Drag the `site` folder onto the page. Netlify gives you an address like `https://random-name-123.netlify.app`.
-3. In **Site configuration → Change site name**, rename it, for example `doughton-wrapped`, so the address becomes `https://doughton-wrapped.netlify.app`.
-4. To update the site later, open **Deploys** and drag the `site` folder in again.
+1. On GitHub, open the repo, then **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Set **Branch** to `main` and the folder to `/docs`, then **Save**.
+4. Wait a minute or two. The page shows "Your site is live at https://ashtonljy.github.io/Doughton_wrapped/".
 
-Other free hosts work the same way, for example Cloudflare Pages (direct upload) or GitHub Pages.
-
-### After it's online
-
-- In `site/index.html`, change `content="img/share-preview.jpg"` in the `og:image` line to the full address, such as `https://doughton-wrapped.netlify.app/img/share-preview.jpg`, then upload again. WhatsApp and Instagram need the full address to show the bread photo in link previews.
-- Run `node tools/links.mjs https://doughton-wrapped.netlify.app` to create `customer-links.md`.
+To update the site later, change files in `docs/`, then commit and push. GitHub republishes within a few minutes.
 
 ## Getting it to customers
 
-1. **Send each customer their own link on WhatsApp** (from `customer-links.md`). A link like `…/#dorothy` opens Dorothy's story straight away. A personal message from Ashton works better than a broadcast.
-2. **Post your own summary card on your Instagram story** with a link sticker to the main address. Ask customers to tap **Save my card** and post theirs, tagging Doughton. Repost the ones you're tagged in.
-3. **Make it a pre-order moment.** The note slide ends with an "Order your next loaf" button that opens Ashton's Telegram. Sending before Christmas turns the recap into holiday orders.
-4. **Put a QR code** for the main address on the parchment wrap or a thank-you card in the next bake.
+1. **Post and pin the general link in your Telegram channel**: https://ashtonljy.github.io/Doughton_wrapped/. Everyone in the channel sees every post, so don't post personal links there.
+2. **Optional: message each customer their own link** (from `customer-links.md`). A link like `…/#dorothy` opens Dorothy's story straight away.
+3. **Ask customers to tap Save my card** and post it on their Instagram story, tagging Doughton.
+4. **Make it a pre-order moment.** The note slide ends with an "Order your next loaf" button that opens Ashton's Telegram.
 
-## Things to change in `site/index.html`
+## Things to change in `docs/index.html`
 
 Look for the block marked `Things Ashton can change`:
 
@@ -49,5 +47,5 @@ To change the numbers, edit `data/doughton-data.json` and run `node tools/build-
 
 ## Privacy
 
-- Amounts spent are never published: the page only holds names, order counts and ranks.
-- Anyone with the address can type any customer's first name and see that customer's dates, order count and rank. Consider telling customers before you share it publicly.
+- Amounts spent are never published: the page only holds names, order counts and ranks, and the data file stays off GitHub.
+- Anyone with the address can type any customer's first name and see that customer's dates, order count and rank.

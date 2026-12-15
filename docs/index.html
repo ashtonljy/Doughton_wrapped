@@ -11,8 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Your 2026 Doughton Wrapped">
 <meta property="og:description" content="Type your name to see your year of sourdough from Doughton by Ashton.">
-<!-- Once the site is online, make this a full address, e.g. https://your-site.netlify.app/img/share-preview.jpg -->
-<meta property="og:image" content="img/share-preview.jpg">
+<meta property="og:image" content="https://ashtonljy.github.io/Doughton_wrapped/img/share-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon-180.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -590,7 +589,7 @@ async function makeCard(c){
     x.fillStyle='rgba(46,29,20,.7)';x.font=`600 32px ${B}`;x.fillText(l,sx,sy);
     x.fillStyle='#a65a24';fit(x,v,800,64,G,400);x.fillText(v,sx,sy+76)});
   x.textAlign='center';x.fillStyle='rgba(46,29,20,.75)';x.font=`600 34px ${B}`;
-  x.fillText(/^https?:$/.test(location.protocol)?`See your year at ${location.host}`:'Doughton by Ashton, 2026',540,1850);
+  x.fillText(/^https?:$/.test(location.protocol)?`See your year at ${(location.host+location.pathname).replace(/\/(index\.html)?$/,"")}`:'Doughton by Ashton, 2026',540,1850);
   return new Promise((res,rej)=>{try{cv.toBlob(b=>b?res(b):rej(new Error('no image')),'image/png')}catch(e){rej(e)}});
 }
 async function saveCard(btn){

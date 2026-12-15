@@ -1,9 +1,9 @@
-# Resizes the photos in source-photos\ into web-ready copies in site\img\.
+# Resizes the photos in source-photos\ into web-ready copies in docs\img\.
 # Run from the project folder:  powershell -ExecutionPolicy Bypass -File tools\make-images.ps1
 Add-Type -AssemblyName System.Drawing
 $root = Split-Path $PSScriptRoot -Parent
 $src  = Join-Path $root 'source-photos'
-$out  = Join-Path $root 'site\img'
+$out  = Join-Path $root 'docs\img'
 New-Item -ItemType Directory -Force $out | Out-Null
 $jpeg = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
 
